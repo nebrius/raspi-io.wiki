@@ -11,8 +11,8 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
 <tr><td>1</td><td></td><td>3.3V</td><td>5V</td><td></td><td>2</tr></td>
-<tr><td>3</td><td>8</td><td>GPIO0/SDA</td><td>5V</td><td></td><td>4</tr></td>
-<tr><td>5</td><td>9</td><td>GPIO1/SCL</td><td>GND</td><td></td><td>6</tr></td>
+<tr><td>3</td><td>8</td><td>GPIO0/SDA0</td><td>5V</td><td></td><td>4</tr></td>
+<tr><td>5</td><td>9</td><td>GPIO1/SCL0</td><td>GND</td><td></td><td>6</tr></td>
 <tr><td>7</td><td>7</td><td>GPIO4</td><td>GPIO14/TXD0</td><td>15</td><td>8</tr></td>
 <tr><td>9</td><td></td><td>GND</td><td>GPIO15/RXD0</td><td>16</td><td>10</tr></td>
 <tr><td>11</td><td>0</td><td>GPIO17</td><td>GPIO18/PWM0</td><td>1</td><td>12</tr></td>
@@ -32,8 +32,8 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
 <tr><td>1</td><td></td><td>3.3V</td><td>5V</td><td></td><td>2</tr></td>
-<tr><td>3</td><td>8</td><td>GPIO2/SDA</td><td>5V</td><td></td><td>4</tr></td>
-<tr><td>5</td><td>9</td><td>GPIO3/SCL</td><td>GND</td><td></td><td>6</tr></td>
+<tr><td>3</td><td>8</td><td>GPIO2/SDA0</td><td>5V</td><td></td><td>4</tr></td>
+<tr><td>5</td><td>9</td><td>GPIO3/SCL0</td><td>GND</td><td></td><td>6</tr></td>
 <tr><td>7</td><td>7</td><td>GPIO4</td><td>GPIO14/TXD0</td><td>15</td><td>8</tr></td>
 <tr><td>9</td><td></td><td>GND</td><td>GPIO15/RXD0</td><td>16</td><td>10</tr></td>
 <tr><td>11</td><td>0</td><td>GPIO17</td><td>GPIO18/PWM0</td><td>1</td><td>12</tr></td>
@@ -63,8 +63,8 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
 <tr><td>1</td><td></td><td>3.3V</td><td>5V</td><td></td><td>2</tr></td>
-<tr><td>3</td><td>8</td><td>GPIO2/SDA</td><td>5V</td><td></td><td>4</tr></td>
-<tr><td>5</td><td>9</td><td>GPIO3/SCL</td><td>GND</td><td></td><td>6</tr></td>
+<tr><td>3</td><td>8</td><td>GPIO2/SDA0</td><td>5V</td><td></td><td>4</tr></td>
+<tr><td>5</td><td>9</td><td>GPIO3/SCL0</td><td>GND</td><td></td><td>6</tr></td>
 <tr><td>7</td><td>7</td><td>GPIO4</td><td>GPIO14/TXD0</td><td>15</td><td>8</tr></td>
 <tr><td>9</td><td></td><td>GND</td><td>GPIO15/RXD0</td><td>16</td><td>10</tr></td>
 <tr><td>11</td><td>0</td><td>GPIO17</td><td>GPIO18/PWM0</td><td>1</td><td>12</tr></td>
