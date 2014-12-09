@@ -22,7 +22,7 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <tr><td>19</td><td>12</td><td>GPIO10/MOSI</td><td>GND</td><td></td><td>20</tr></td>
 <tr><td>21</td><td>13</td><td>GPIO9/MISO</td><td>GPIO25</td><td>6</td><td>22</tr></td>
 <tr><td>23</td><td>14</td><td>GPIO11/SCLK</td><td>GPIO8/CE0</td><td>10</td><td>24</tr></td>
-<tr><td>25</td><td></td><td>GND</td><td>GPIO9/CE1</td><td>11</td><td>26</tr></td>
+<tr><td>25</td><td></td><td>GND</td><td>GPIO7/CE1</td><td>11</td><td>26</tr></td>
 </table>
 
 ## Model B Rev 2
@@ -43,7 +43,7 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <tr><td>19</td><td>12</td><td>GPIO10/MOSI</td><td>GND</td><td></td><td>20</tr></td>
 <tr><td>21</td><td>13</td><td>GPIO9/MISO</td><td>GPIO25</td><td>6</td><td>22</tr></td>
 <tr><td>23</td><td>14</td><td>GPIO11/SCLK</td><td>GPIO8(CE0)</td><td>10</td><td>24</tr></td>
-<tr><td>25</td><td></td><td>GND</td><td>GPIO9(CE1)</td><td>11</td><td>26</tr></td>
+<tr><td>25</td><td></td><td>GND</td><td>GPIO7(CE1)</td><td>11</td><td>26</tr></td>
 </table>
 
 ### P5 Header
@@ -74,7 +74,7 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <tr><td>19</td><td>12</td><td>GPIO10/MOSI0</td><td>GND</td><td></td><td>20</tr></td>
 <tr><td>21</td><td>13</td><td>GPIO9/MISO0</td><td>GPIO25</td><td>6</td><td>22</tr></td>
 <tr><td>23</td><td>14</td><td>GPIO11/SCLK0</td><td>GPIO8(CE0)</td><td>10</td><td>24</tr></td>
-<tr><td>25</td><td></td><td>GND</td><td>GPIO9(CE1)</td><td>11</td><td>26</tr></td>
+<tr><td>25</td><td></td><td>GND</td><td>GPIO7(CE1)</td><td>11</td><td>26</tr></td>
 <tr><td>27</td><td></td><td>ID_SD</td><td>ID_SC</td><td></td><td>28</tr></td>
 <tr><td>29</td><td>21</td><td>GPIO5</td><td>GND</td><td></td><td>30</tr></td>
 <tr><td>31</td><td>22</td><td>GPIO6</td><td>GPIO12/PWM0</td><td>26</td><td>32</tr></td>
