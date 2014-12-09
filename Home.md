@@ -1,4 +1,4 @@
-Welcome to the raspi-io wiki!
+Welcome to the Raspi IO wiki!
 
 # Pin Mappings
 
