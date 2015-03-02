@@ -56,7 +56,7 @@ Pin mappings in the Raspberry Pi are somewhat complex due to differences in the 
 <tr><td>7</td><td></td><td>GND</td><td>GND</td><td></td><td>8<tr></td>
 </table>
 
-## Model A+/B+
+## Model A+/B+/Raspberry Pi 2
 
 ### P1 Header
 
