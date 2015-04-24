@@ -40,9 +40,9 @@ To help make it easier, you can specify pins in three ways. The first is to spec
 
 Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 
-## Model B Rev 1
+### Model B Rev 1
 
-### P1 Header
+#### P1 Header
 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
@@ -61,9 +61,9 @@ Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 <tr><td>25</td><td></td><td>GND</td><td>GPIO7</td><td>11</td><td>26</tr></td>
 </table>
 
-## Model B Rev 2
+### Model B Rev 2
 
-### P1 Header
+#### P1 Header
 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
@@ -82,7 +82,7 @@ Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 <tr><td>25</td><td></td><td>GND</td><td>GPIO7</td><td>11</td><td>26</tr></td>
 </table>
 
-### P5 Header
+#### P5 Header
 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
@@ -92,9 +92,9 @@ Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 <tr><td>7</td><td></td><td>GND</td><td>GND</td><td></td><td>8<tr></td>
 </table>
 
-## Model A+/B+/Raspberry Pi 2
+### Model A+/B+/Raspberry Pi 2
 
-### P1 Header
+#### P1 Header
 
 <table>
 <tr><th>Physical Pin</th><th>Wiring Pi Pin</th><th>Peripherals</th><th>Peripherals</th><th>Wiring Pi Pin</th><th>Physical Pin</th></tr>
