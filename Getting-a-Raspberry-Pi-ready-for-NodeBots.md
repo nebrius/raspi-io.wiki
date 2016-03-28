@@ -4,7 +4,7 @@ Using a Raspberry Pi for robotics can take a fair amount of work to get set up p
 
 There are a variety of Operating System's to choose from for the Raspberry Pi, but Raspbian is the only OS that is officially supported by Raspi IO. Other OS's have been made to work, but be forewarned that you may have to work through a lot of issues on your own first. For more information on other OSes, take a look at [issue #24](https://github.com/nebrius/raspi-io/issues/24).
 
-To start, download the Raspbian OS image from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and follow their [installation instructions](https://www.raspberrypi.org/documentation/installation/installing-images/README.md).
+To start, download the Raspbian OS image from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and follow their [installation instructions](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to copy the image to an SD card.
 
 ## Connecting to the Raspberry Pi for the first time
 
