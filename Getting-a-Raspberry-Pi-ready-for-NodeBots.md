@@ -114,7 +114,7 @@ Note: Internet Sharing usually seems to stop working after you disconnect the Et
 
 The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. If you figure out how to do it, let us know by filing an issue so we can add it to the wiki!
 
-# Installing Node.js
+## Installing Node.js
 
 Now that we are connected to the device, it's time to install Node.js! Go to https://nodejs.org/en/download/stable/ to copy the download link for the ARM version of Node.js. If you are on a Raspberry Pi 2 or Raspberry Pi 3, copy the ARMv7 link, otherwise copy the ARMv6 link.
 
