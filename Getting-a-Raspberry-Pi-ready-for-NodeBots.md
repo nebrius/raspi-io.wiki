@@ -1,16 +1,16 @@
 Using a Raspberry Pi for robotics can take a fair amount of work to get set up properly. This document will walk you through installing and configuring everything you need to use Raspi IO with Johnny-Five.
 
-# Installing the OS
+## Installing the OS
 
 There are a variety of Operating System's to choose from for the Raspberry Pi, but Raspbian is the only OS that is officially supported by Raspi IO. Other OS's have been made to work, but be forewarned that you may have to work through a lot of issues on your own first. For more information on other issues, take a look at [issue #24](https://github.com/nebrius/raspi-io/issues/24).
 
 To start, download the Raspbian OS image from the official [Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/) and follow their [installation instructions](https://www.raspberrypi.org/documentation/installation/installing-images/README.md).
 
-# Connecting to the Raspberry Pi for the first time
+## Connecting to the Raspberry Pi for the first time
 
 Most of the time, we want to run the Raspberry Pi "headless," aka not connected to a monitor, mouse, and keyboard. There is some initial setup work that needs to be done, and it is usually recommended to connect to a monitor, mouse, and keyboard for the first boot to do this work. It can be done without though, and this document will describe both approaches.
 
-## Method 1, using a monitor
+### Method 1, using a monitor
 
 Note: the default username for Raspbian is "pi", and the default password is "raspberry".
 
@@ -59,11 +59,11 @@ ssh pi@<IP address from above>
 
 If you have control over your local network, it is advisable to reserve the IP address in your DHPC server (aka your router). This way, the IP address is guaranteed not to change. To reserve the IP address, consult your router's documentation and use the MAC address from above.
 
-## Method 2, using SSH
+### Method 2, using SSH
 
 If you don't have easy access to an external monitor and keyboard, it is possible to set the Raspberry Pi by connecting using SSH the first time.
 
-### OS X
+#### OS X
 
 Connect power to the Raspberry Pi to turn it on (don't connect Ethernet just yet). Watch the ACT LED (aka activity light). Once this stops flashing, that means the Raspberry Pi has finished booting up.
 
@@ -110,7 +110,7 @@ Note: Internet Sharing usually seems to stop working after you disconnect the Et
 - Unplug the Ethernet cable from the Raspberry Pi
 - Plug the Ethernet cable back in, and the Raspberry Pi should now obtain an IP address
 
-### Linux and Windows
+#### Linux and Windows
 
 The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. Contributions to this wiki are strongly encouraged!
 
@@ -133,7 +133,7 @@ You can use nvm to install Node.js as well, if you prefer, but note that you'll 
 
 Once Node.js is installed, run `node -v` and `npm -v` to verify that they were installed properly.
 
-# Installing Johnny-Five and Raspi IO for the first time
+## Installing Johnny-Five and Raspi IO for the first time
 
 Now it's time to install Johnny-Five and Raspi IO for the first time! In project folder somewhere (e.g. `~/documents/hello_world`), run
 
@@ -145,7 +145,7 @@ This still will download the code, compile all native modules (there are several
 
 IMPORTANT: Once you are done installing Raspi IO for the first time, make sure you reboot _before_ you run any code! This isn't necessary for subsequent installs of Raspi IO
 
-# Blinking an LED
+## Blinking an LED
 
 Whew, now that all that's done, it's time to run some code! Paste the following code into a file called `index.js` in the project folder.
 
