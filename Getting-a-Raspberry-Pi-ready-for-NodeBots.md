@@ -112,7 +112,7 @@ Note: Internet Sharing usually seems to stop working after you disconnect the Et
 
 #### Linux and Windows
 
-The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. Contributions to this wiki are strongly encouraged!
+The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. If you figure out how to do it, let us know by filing an issue so we can add it to the wiki!
 
 # Installing Node.js
 
@@ -121,7 +121,7 @@ Now that we are connected to the device, it's time to install Node.js! Go to htt
 From the command line on the Rasbperry Pi, run the following commands:
 
 ```BASH
-wget https://nodejs.org/dist/vX.X.X/node-vX.X.X-linux-armvXl.tar.xz # Link from above
+wget https://nodejs.org/dist/vX.X.X/node-vX.X.X-linux-armvXl.tar.xz # Copied link
 tar -xf node-vX.X.X-linux-armvXl.tar.xz # Name of the file that was downloaded
 sudo mv node-vX.X.X-linux-armvXl /usr/local/node
 cd /usr/local/bin
@@ -135,13 +135,13 @@ Once Node.js is installed, run `node -v` and `npm -v` to verify that they were i
 
 ## Installing Johnny-Five and Raspi IO for the first time
 
-Now it's time to install Johnny-Five and Raspi IO for the first time! In project folder somewhere (e.g. `~/documents/hello_world`), run
+Now it's time to install Johnny-Five and Raspi IO for the first time! In a project folder somewhere (e.g. `~/documents/hello_world`), run
 
 ```
 npm install johnny-five raspi-io
 ```
 
-This still will download the code, compile all native modules (there are several), and modify a few of Raspbian's configuration files. If there are any issues, please file an issue here.
+This will download the modules, compile all native modules (there are several), and modify a few of Raspbian's configuration files. If there are any issues, please file an issue and let us know.
 
 IMPORTANT: Once you are done installing Raspi IO for the first time, make sure you reboot _before_ you run any code! This isn't necessary for subsequent installs of Raspi IO
 
