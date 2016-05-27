@@ -133,6 +133,16 @@ You can use nvm to install Node.js as well, if you prefer, but note that you'll 
 
 Once Node.js is installed, run `node -v` and `npm -v` to verify that they were installed properly.
 
+## Installing node-serialport
+
+If you are using [node-serialport](https://github.com/EmergingTechnologyAdvisors/node-serialport/) independent of Johnny-Five and Raspi IO, the final step is to install it with npm:
+
+```
+npm install serialport
+```
+
+After this step, you're done and can't stop reading here!
+
 ## Installing Johnny-Five and Raspi IO for the first time
 
 Now it's time to install Johnny-Five and Raspi IO for the first time! In a project folder somewhere (e.g. `~/documents/hello_world`), run
