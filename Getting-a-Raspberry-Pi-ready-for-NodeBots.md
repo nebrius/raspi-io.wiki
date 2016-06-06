@@ -127,8 +127,8 @@ wget https://nodejs.org/dist/vX.X.X/node-vX.X.X-linux-armvXl.tar.xz # Copied lin
 tar -xf node-vX.X.X-linux-armvXl.tar.xz # Name of the file that was downloaded
 sudo mv node-vX.X.X-linux-armvXl /usr/local/node
 cd /usr/local/bin
-ln -s /usr/local/node/bin/node node
-ln -s /usr/local/node/bin/npm npm
+sudo ln -s /usr/local/node/bin/node node
+sudo ln -s /usr/local/node/bin/npm npm
 ```
 
 You can use nvm to install Node.js as well, if you prefer, but note that you'll need to manually modify your PATH so that the root user can also see the Node executables.
