@@ -1,1 +1,2 @@
 - [Pin Information](./Pin-Information) Learn about the pin naming scheme used by Raspi IO
+- [Getting a Raspberry Pi ready for NodeBots](./Getting-a-Raspberry-Pi-ready-for-NodeBots) Learn about how to get a Raspberry Pi ready to go for use with Raspi.js, Johnny-Five, or node-serialport.
