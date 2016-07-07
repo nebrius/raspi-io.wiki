@@ -1,8 +1,12 @@
 The pins on the Raspberry Pi are a little complicated. There are multiple headers on some Raspberry Pis with extra pins, and the pin numbers are not consistent between Raspberry Pi board versions.
 
-To help make it easier, you can specify pins in three ways. The first is to specify the pin by function, e.g. ```'GPIO18'```. The second way is to specify by pin number, which is specified in the form "P[header]-[pin]", e.g. ```'P1-7'```. The final way is specify the [Wiring Pi virtual pin number](http://wiringpi.com/pins/), e.g. ```7```.
+To help make it easier, you can specify pins in any of the following three ways:
 
-_Note:_ If you specify a number instead of a string, it is assumed to be a Wiring Pi number.
+1. By function, e.g. `'GPIO18'`
+2. By physical Pi pin number, e.g. `'P1-7'`. The format is `'P[header]-[pin]'`
+3. By [WiringPi virtual pin number](http://wiringpi.com/pins/), e.g. `7`
+
+_Note:_ If you specify a `Number` instead of a `string`, it is assumed to be a WiringPi number.
 
 _Note:_ Each pin is given a peripheral name, and is one of a few possibilities:
 
