@@ -77,7 +77,7 @@ Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 <tr><td>P1-21</td><td>13</td><td>GPIO9/MISO0</td><td>GPIO25</td><td>6</td><td>P1-22</tr></td>
 <tr><td>P1-23</td><td>14</td><td>GPIO11/SCLK0</td><td>GPIO8/CE0</td><td>10</td><td>P1-24</tr></td>
 <tr><td>P1-25</td><td></td><td>GND</td><td>GPIO7/CE1</td><td>11</td><td>P1-26</tr></td>
-<tr><td>P1-27</td><td></td><td>ID_SD</td><td>ID_SC</td><td></td><td>P1-28</tr></td>
+<tr><td>P1-27</td><td></td><td></td><td></td><td></td><td>P1-28</tr></td>
 <tr><td>P1-29</td><td>21</td><td>GPIO5</td><td>GND</td><td></td><td>P1-30</tr></td>
 <tr><td>P1-31</td><td>22</td><td>GPIO6</td><td>GPIO12/PWM0</td><td>26</td><td>P1-32</tr></td>
 <tr><td>P1-33</td><td>23</td><td>GPIO13/PWM1</td><td>GND</td><td></td><td>P1-34</tr></td>
