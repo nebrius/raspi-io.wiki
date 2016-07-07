@@ -116,7 +116,13 @@ The steps for Linux and Windows should be similar to the OS X instructions, but 
 
 ## Installing Node.js
 
-Now that we are connected to the device, it's time to install Node.js! Go to https://nodejs.org/en/download/ to copy the download link for the ARM version of Node.js. If you are on a Raspberry Pi 2 or Raspberry Pi 3, copy the ARMv7 link, otherwise copy the ARMv6 link.
+Now that we are connected to the device, it's time to install Node.js! Go to https://nodejs.org/en/download/ to copy the download link for the ARM version of Node.js. Download the ARM version to match your Raspberry Pi:
+
+|Board              |Architecture|
+|-------------------|------------|
+|Raspberry Pi Zero/1|ARMv6       |
+|Raspberry Pi 2     |ARMv7       |
+|Raspberry Pi 3     |ARMv8       |
 
 Note: if you prefer to run the latest non-LTS version of node, download it from https://nodejs.org/en/download/current/
 
