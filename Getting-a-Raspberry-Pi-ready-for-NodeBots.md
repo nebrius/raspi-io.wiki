@@ -63,6 +63,8 @@ If you have control over your local network, it is advisable to reserve the IP a
 
 If you don't have easy access to an external monitor and keyboard, it is possible to set the Raspberry Pi by connecting using SSH the first time.
 
+Note: the Raspberry Pi Zero does not enable SSH by default, so you will need to follow the monitor instructions above. Alternately, you can connect a USB to UART cable to the Pi and connect via TTY. This method is considered advanced and so is not detailed here.
+
 #### OS X
 
 Connect power to the Raspberry Pi to turn it on (don't connect Ethernet just yet). Watch the ACT LED (aka activity light). Once this stops flashing, that means the Raspberry Pi has finished booting up.
