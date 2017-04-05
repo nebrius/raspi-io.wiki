@@ -130,30 +130,25 @@ If you have control over your local network, it is advisable to reserve the IP a
 
 ## Installing Node.js
 
-Now that we are connected to the device, it's time to install Node.js! Go to https://nodejs.org/en/download/ to copy the download link for the ARM version of Node.js. Download the ARM version to match your Raspberry Pi:
+Now that we are connected to the device, it's time to install Node.js! We are going to use the [NodeSource Ubuntu packages](https://github.com/nodesource/distributions#debinstall) to install Node.js. You will need to choose which release of Node.js to install. For details on Node.js releases and version numbering, check out the [Node.js LTS documentation](https://github.com/nodejs/LTS). Generally speaking, you can choose between a Long Term Support (LTS) release, or a non-LTS release. LTS versions are more stable and recommended for production use, and is recommended for NodeBots.
 
-|Board              |Architecture|
-|-------------------|------------|
-|Raspberry Pi Zero/1|ARMv6       |
-|Raspberry Pi 2     |ARMv7       |
-|Raspberry Pi 3     |ARMv8       |
+As of this writing, the current LTS version is version 6.x, so we will use that in this section. The first step is to tell Raspbian about NodeSource' packages:
 
-Note: if you prefer to run the latest non-LTS version of node, download it from https://nodejs.org/en/download/current/
-
-From the command line on the Rasbperry Pi, run the following commands:
-
-```BASH
-wget https://nodejs.org/dist/vX.X.X/node-vX.X.X-linux-armvXl.tar.xz # Copied link
-tar -xf node-vX.X.X-linux-armvXl.tar.xz # Name of the file that was downloaded
-sudo mv node-vX.X.X-linux-armvXl /usr/local/node
-cd /usr/local/bin
-sudo ln -s /usr/local/node/bin/node node
-sudo ln -s /usr/local/node/bin/npm npm
+```
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 ```
 
-You can use nvm to install Node.js as well, if you prefer, but note that you'll need to manually modify your PATH so that the root user can also see the Node executables.
+Note the `6` in the URL. If you wish to use a different version, see the [NodeSource installation instructions](https://github.com/nodesource/distributions#debinstall)).
+
+Next, install Node.js with:
+
+```
+sudo apt-get install -y nodejs
+```
 
 Once Node.js is installed, run `node -v` and `npm -v` to verify that they were installed properly.
+
+It is possible to install Node.js using nvm as well, but this method is not recommended for NodeBots because Raspi IO requires installing as non-root, but running as root, and the way nvm symlinks things means you have to do some manual work to get everything linked correctly. As such, nvm is not supported by Raspi IO.
 
 ## Installing node-serialport
 
@@ -175,25 +170,25 @@ npm install johnny-five raspi-io
 
 This will download the modules, compile all native modules (there are several), and modify a few of Raspbian's configuration files. If there are any issues, please file an issue and let us know.
 
-IMPORTANT: Once you are done installing Raspi IO for the first time, make sure you reboot _before_ you run any code! This isn't necessary for subsequent installs of Raspi IO
+IMPORTANT: Once you are done installing Raspi IO for the first time, make sure you reboot _before_ you run any code! This reboot is not necessary for subsequent installs of Raspi IO
 
 ## Blinking an LED
 
 Whew, now that all that's done, it's time to run some code! Paste the following code into a file called `index.js` in the project folder.
 
 ```
-var raspi = require('raspi-io');
-var five = require('johnny-five');
-var board = new five.Board({
+const raspi = require('raspi-io');
+const five = require('johnny-five');
+const board = new five.Board({
   io: new raspi()
 });
 
-board.on('ready', function() {
+board.on('ready', () => {
   // Create an Led on pin 7 on P1 (GPIO4)
   // and strobe it on/off
-  var led = new five.Led('P1-7');
+  const led = new five.Led('P1-7');
   led.strobe(500);
 });
 ```
 
-Now, run `sudo node index.js` and you should see the ACT LED flashing twice a second! Note that `sudo` is always required when running Raspi IO code.
+Now, run `sudo node index.js` and you should see the ACT LED flashing twice a second! Note that `sudo` is _always_ required when running Raspi IO code.
