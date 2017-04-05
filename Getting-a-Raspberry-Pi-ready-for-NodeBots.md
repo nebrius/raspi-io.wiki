@@ -138,7 +138,7 @@ As of this writing, the current LTS version is version 6.x, so we will use that 
 curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 ```
 
-Note the `6` in the URL. If you wish to use a different version, see the [NodeSource installation instructions](https://github.com/nodesource/distributions#debinstall)).
+Note the `6` in the URL. If you wish to use a different version, see the [NodeSource installation instructions](https://github.com/nodesource/distributions#debinstall).
 
 Next, install Node.js with:
 
