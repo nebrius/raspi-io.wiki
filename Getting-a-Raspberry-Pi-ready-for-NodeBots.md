@@ -162,7 +162,15 @@ After this step, you're done and can't stop reading here!
 
 ## Installing Johnny-Five and Raspi IO for the first time
 
-Now it's time to install Johnny-Five and Raspi IO for the first time! In a project folder somewhere (e.g. `~/documents/hello_world`), run
+Now it's time to install Johnny-Five and Raspi IO for the first time! Before we do though, we need to make sure that [Wiring Pi](http://wiringpi.com/) is installed. Wiring Pi ships with a command line utility for investigating hardware called `gpio`, so run this command to see if it exists:
+
+```
+gpio -v
+```
+
+If you see a version number and a bunch of info about the command, then Wiring Pi is already installed. If it says that the `gpio` command cannot be found, then install Wiring Pi with `sudo apt-get install wiringpi`.
+
+Now we're ready to write some code! In a project folder somewhere (e.g. `~/documents/hello_world`), run
 
 ```
 npm install johnny-five raspi-io
