@@ -21,45 +21,11 @@ Connect the following to your Raspberry Pi:
 - Connect a USB keyboard
 - Connect an Ethernet cable that is connected to the Internet
 
-Once everything is connected, connect power to the Raspberry Pi to turn it on. Once the system has booted up, you should be presented with a blue configuration screen (you may need to login first). Select the option to expand the disk. When the disk image is copied to the SD card, it doesn't use all of the space on the SD card and the extra space is not accessible to Raspbian. This option changes that so all space on the SD card can be used by Raspbian. Reboot the Raspberry Pi for the changes to take effect.
-
-Once you have logged in again, run the command `ifconfig`. You should see something that looks like this:
-
-```
-eth0      Link encap:Ethernet  HWaddr b8:27:eb:d5:5d:ac
-          inet addr:192.168.2.3  Bcast:192.168.2.255  Mask:255.255.255.0
-          inet6 addr: fe80::49ec:5b88:b16f:95f/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-          RX packets:233 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:152 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000
-          RX bytes:35422 (34.5 KiB)  TX bytes:25588 (24.9 KiB)
-
-lo        Link encap:Local Loopback
-          inet addr:127.0.0.1  Mask:255.0.0.0
-          inet6 addr: ::1/128 Scope:Host
-          UP LOOPBACK RUNNING  MTU:65536  Metric:1
-          RX packets:200 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:200 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:0
-          RX bytes:16656 (16.2 KiB)  TX bytes:16656 (16.2 KiB)
-```
-
-Note: this is from one of my Raspberry Pi 2s.
-
-This shows the two networking interfaces that Raspberry Pi's come with by default (lo is short for loopback, and is a local-only networking "virtual" interface). If you are running a Raspberry Pi 3, then you will see a third interface called "wlan0", which is the WiFi interface.
-
-Take a look at the interface called "eth0", this is the Ethernet port built in to the Raspberry Pi. Note both it's MAC address, signified by "HWaddr", and the IP address, represented by "inet address". If you are running IPv6, then take a look at "inet6 address" instead. If you don't know what IPv6 is, then don't worry, you're probably not using it.
-
-Once you have this address noted, you can disconnect the monitor and keyboard and connect to the Raspberry Pi using SSH from here on out by running:
-
-```
-ssh pi@<IP address from above>
-```
-
-If you have control over your local network, it is advisable to reserve the IP address in your DHPC server (aka your router). This way, the IP address is guaranteed not to change. To reserve the IP address, consult your router's documentation and use the MAC address from above.
+Once everything is connected, connect power to the Raspberry Pi to turn it on.
 
 ### Method 2, using SSH
+
+**UPDATE:** this method no longer works, as the SSH server is no longer enabled by default on the Raspberry Pi. New instructions for using a serial cable coming soon!
 
 If you don't have easy access to an external monitor and keyboard, it is possible to set the Raspberry Pi by connecting using SSH the first time.
 
@@ -115,6 +81,52 @@ Note: Internet Sharing usually seems to stop working after you disconnect the Et
 #### Linux and Windows
 
 The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. If you figure out how to do it, let us know by filing an issue so we can add it to the wiki!
+
+## Configuring the Raspberry Pi for remote access
+
+Once the system has booted up, you should be presented with a configuration screen. If it asks you to log in, do so first. If you don't see the configuration screen after logging in, run `sudo raspi-config`. From this screen, you will need to do three things:
+
+1. Select the option to change the user password, and change it to something you can remember. This is necessary to prevent the Pi from complaining to us every time we log in (and is generally a good idea anyways).
+1. Select "Interfacing Options," then select "SSH," and enable it. This will allow us to connect to the Raspberry Pi over the network in the future, without the need for a keyboard, mouse, and monitor.
+1. Select "Advanced Options," and then "Expand Filesystem." When the disk image is copied to the SD card, it doesn't use all of the space on the SD card and the extra space is not accessible to Raspbian. This option changes that so all space on the SD card can be used by Raspbian.
+
+Once these steps have been completed, reboot the Raspberry Pi for these changes to take effect.
+
+Once you have logged in again using one of the two methods from above, run the command `ifconfig`. You should see something that looks like this:
+
+```
+eth0      Link encap:Ethernet  HWaddr b8:27:eb:d5:5d:ac
+          inet addr:192.168.2.3  Bcast:192.168.2.255  Mask:255.255.255.0
+          inet6 addr: fe80::49ec:5b88:b16f:95f/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:233 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:152 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000
+          RX bytes:35422 (34.5 KiB)  TX bytes:25588 (24.9 KiB)
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:200 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:200 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+          RX bytes:16656 (16.2 KiB)  TX bytes:16656 (16.2 KiB)
+```
+
+Note: this is from one of my Raspberry Pi 2s.
+
+This shows the two networking interfaces that Raspberry Pi's come with by default (lo is short for loopback, and is a local-only networking "virtual" interface). If you are running a Raspberry Pi 3, then you will see a third interface called "wlan0", which is the WiFi interface.
+
+Take a look at the interface called "eth0", this is the Ethernet port built in to the Raspberry Pi. Note both it's MAC address, signified by "HWaddr", and the IP address, represented by "inet address". If you are running IPv6, then take a look at "inet6 address" instead. If you don't know what IPv6 is, then don't worry, you're probably not using it.
+
+Once you have this address noted, you can disconnect using whichever connection method you chose, and connect to the Raspberry Pi using SSH from here on out by running:
+
+```
+ssh pi@<IP address from above>
+```
+
+If you have control over your local network, it is advisable to reserve the IP address in your DHPC server (aka your router). This way, the IP address is guaranteed not to change. To reserve the IP address, consult your router's documentation and use the MAC address from above.
 
 ## Installing Node.js
 
