@@ -128,6 +128,16 @@ ssh pi@<IP address from above>
 
 If you have control over your local network, it is advisable to reserve the IP address in your DHPC server (aka your router). This way, the IP address is guaranteed not to change. To reserve the IP address, consult your router's documentation and use the MAC address from above.
 
+## Installing other dependencies
+
+There are a few things that need to be installed before Raspi IO will work. If you are running the full version of Raspbian, these should all be installed. If you are running the lite version, however, you will need to install these first:
+
+```
+sudo apt-get install git wiringpi
+```
+
+If you are unsure if these are installed or not, go ahead and run the above command. It doesn't hurt anything if they're already installed!
+
 ## Installing Node.js
 
 Now that we are connected to the device, it's time to install Node.js! We are going to use the [NodeSource Ubuntu packages](https://github.com/nodesource/distributions#debinstall) to install Node.js. You will need to choose which release of Node.js to install. For details on Node.js releases and version numbering, check out the [Node.js LTS documentation](https://github.com/nodejs/LTS). Generally speaking, you can choose between a Long Term Support (LTS) release, or a non-LTS release. LTS versions are more stable and recommended for production use, and is recommended for NodeBots.
@@ -162,15 +172,7 @@ After this step, you're done and can't stop reading here!
 
 ## Installing Johnny-Five and Raspi IO for the first time
 
-Now it's time to install Johnny-Five and Raspi IO for the first time! Before we do though, we need to make sure that [Wiring Pi](http://wiringpi.com/) is installed. Wiring Pi ships with a command line utility for investigating hardware called `gpio`, so run this command to see if it exists:
-
-```
-gpio -v
-```
-
-If you see a version number and a bunch of info about the command, then Wiring Pi is already installed. If it says that the `gpio` command cannot be found, then install Wiring Pi with `sudo apt-get install wiringpi`.
-
-Now we're ready to write some code! In a project folder somewhere (e.g. `~/documents/hello_world`), run
+Now it's time to install Johnny-Five and Raspi IO for the first time! In a project folder somewhere (e.g. `~/documents/hello_world`), run
 
 ```
 npm install johnny-five raspi-io
