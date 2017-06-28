@@ -180,6 +180,20 @@ npm install johnny-five raspi-io
 
 This will download the modules, compile all native modules (there are several), and modify a few of Raspbian's configuration files. If there are any issues, please file an issue and let us know.
 
+**Troubleshooting**:
+
+If you see an error about `node-gyp`, try updating gcc with these commands
+
+```sh
+sudo apt-get update # update the system's package list
+sudo apt-get install gcc-4.8 g++-4.8
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.6 20
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.6 20
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 50
+```
+
 IMPORTANT: Once you are done installing Raspi IO for the first time, make sure you reboot _before_ you run any code! This reboot is not necessary for subsequent installs of Raspi IO
 
 ## Blinking an LED
