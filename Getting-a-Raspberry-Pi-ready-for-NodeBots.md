@@ -31,6 +31,9 @@ If you don't have easy access to an external monitor and keyboard, it is possibl
 
 Note: the Raspberry Pi Zero does not enable SSH by default, so you will need to follow the monitor instructions above. Alternately, you can connect a USB to UART cable to the Pi and connect via TTY. This method is considered advanced and so is not detailed here.
 
+** Update 2 **
+This is once again possible by putting an empty file named `ssh` in the [boot partition](https://www.raspberrypi.org/documentation/remote-access/ssh/) before powering on the Pi.  This enables SSH access for just the next boot cycle.  `ssh pi@raspberry.local` with default password `raspberry`.
+
 #### OS X
 
 Connect power to the Raspberry Pi to turn it on (don't connect Ethernet just yet). Watch the ACT LED (aka activity light). Once this stops flashing, that means the Raspberry Pi has finished booting up.
