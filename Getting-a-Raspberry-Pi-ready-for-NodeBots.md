@@ -102,10 +102,10 @@ Now that we are connected to the device, it's time to install Node.js! We are go
 As of this writing, the current LTS version is version 6.x, so we will use that in this section, however version 8.x will transition to LTS soon. The first step is to tell Raspbian about NodeSource' packages:
 
 ```
-curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
 ```
 
-Note the `6` in the URL. If you wish to use a different version, see the [NodeSource installation instructions](https://github.com/nodesource/distributions#debinstall).
+Note the `8` in the URL. If you wish to use a different version, see the [NodeSource installation instructions](https://github.com/nodesource/distributions#debinstall).
 
 Next, install Node.js with:
 
