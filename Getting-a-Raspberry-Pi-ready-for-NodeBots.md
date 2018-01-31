@@ -90,7 +90,7 @@ The steps for Linux and Windows should be similar to the OS X instructions, but 
 There are a few things that need to be installed before Raspi IO will work. If you are running the full version of Raspbian, these should all be installed. If you are running the lite version, however, you will need to install these first:
 
 ```
-sudo apt-get install git wiringpi
+sudo apt-get install git pigpio
 ```
 
 If you are unsure if these are installed or not, go ahead and run the above command. It doesn't hurt anything if they're already installed!
