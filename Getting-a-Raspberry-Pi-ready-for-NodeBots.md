@@ -2,35 +2,27 @@ Using a Raspberry Pi for robotics can take a fair amount of work to get set up p
 
 ## Installing the OS
 
-There are a variety of Operating System's to choose from for the Raspberry Pi, but Raspbian is the only OS that is officially supported by Raspi IO.  Other OS's have been made to work, but be forewarned that you may have to work through a lot of issues on your own first. For more information on other OSes, take a look at [issue #24](https://github.com/nebrius/raspi-io/issues/24).
+There are a variety of Operating System's to choose from for the Raspberry Pi, but Raspbian is the only OS that is officially supported by Raspi IO.  Other OS's have been made to work but be forewarned that you may have to work through a lot of issues on your own first. For more information on other OSes, take a look at [issue #24](https://github.com/nebrius/raspi-io/issues/24).
 
-The preferred method for installing Raspbian is to use [Pi Bakery](http://www.pibakery.org/). Pi Bakery allows you to do things like enable SSH at startup and specify the WiFi network to connect to. This avoids the chicken-and-egg problem of needing to log in to a Raspberry Pi to configuring the network, but being unable to log in to the Raspberry Pi because it's not connected to the network.
+[Pi Bakery](http://www.pibakery.org/) used to be the recommended method for writing Raspbian to the SD card, but it hasn't been receiving many updates lately and has been rather flakey.
 
-The recommended Pi Bakery recipe for NodeBots looks like:
+The currently recommended way is to download the image from the [official Raspberry Pi website](https://www.raspberrypi.org/downloads/raspbian/). You can choose between two version of Raspbian: Raspbian Full and Raspbian Lite. I prefer Raspbian Lite myself, as NodeBots are not typically connected to a monitor and so you don't need the GUI. However, if you need the GUI, then install Raspbian Full.
 
-![Pi Bakery Recipe](recipe.png)
+Once you have downloaded the image of your choice, follow the [official instructions for your operating system](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write the image to your SD card.
 
-With this recipe, you will need to configure the following sections:
+After the image has been written, you will need to make one modification to the image to enable SSH before removing the SD card from your computer.
 
-- WiFi
-    - If your Raspberry Pi does not support WiFi, or you don't intend to use WiFi, remove the WiFi block
-    - Otherwise, add your WiFi network information here
-- Hostname
-    - I like to give my Raspberry Pi's a descriptive hostname, e.g. `aquarium-controller`, so that I can easily identify when inspecting devices on the network.
-- Password
-    - For security reasons, you should not leave this as the default. You can read more details why [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/)
+Assuming you are on a *NIX compatible computer (macOS, Linux, Ubuntu on Windows, etc), open a terminal, navigate to the root of the SD card (`/Volumes/boot` on macOS) and then type:
 
-The other sections can be left as-is. They enable certain hardware peripherals, and enable the SSH server so we can connect to it remotely later.
+```bash
+touch ssh
+```
 
-You will be asked to choose between Raspbian Full and Raspbian Lite. I prefer Raspbian Lite myself, as NodeBots are not typically connected to a monitor and so you don't need the GUI. However, if you need the GUI, then install Raspbian Full.
-
-You can also [download the above recipe](recipe.xml) to jump start your custom recipe. For more details on using Pi Bakery, be sure to [check out their documentation](http://www.pibakery.org/docs/index.html).
+Now you are ready to insert the SD card into your Raspberry Pi.
 
 ## Connecting to the Raspberry Pi for the first time
 
-Most of the time, we want to run the Raspberry Pi "headless," aka not connected to a monitor, mouse, and keyboard. There is some initial setup work that needs to be done, and it is usually recommended to connect to a monitor, mouse, and keyboard for the first boot to do this work. It can be done without though, and this document will describe both approaches.
-
-**Warning:** the Pi Bakery recipe above includes a command to reboot the Pi once it's done starting up, but it doesn't usually work for me. You will need to reboot the pi before the password, hostname, etc takes effect. I usually unplug the power and plug it back in to force a reboot at this stage, since we can't log in to it yet.
+Most of the time, we want to run the Raspberry Pi "headless," aka not connected to a monitor, mouse, and keyboard. There is some initial setup work that needs to be done, and it is usually recommended to connect to a monitor, mouse, and keyboard for the first boot to do this work. It can be done without a monitor, mouse, and keyboard though, and this document will describe both approaches.
 
 ### Method 1, using a monitor
 
