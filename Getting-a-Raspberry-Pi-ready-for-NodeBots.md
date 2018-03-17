@@ -1,4 +1,8 @@
-Using a Raspberry Pi for robotics can take a fair amount of work to get set up properly. This document will walk you through installing and configuring everything you need to use node-serialport or Raspi IO with Johnny-Five.
+Using a Raspberry Pi for robotics can take a fair amount of work to get set up properly. This document will walk you through installing and configuring everything you need to use node-serialport or Raspi IO with Johnny-Five. I recently gave a talk that runs through these steps, plus a few more, if you prefer to watch a video.
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=zBgj-WPiL2g" target="_blank">
+  <img src="http://img.youtube.com/vi/zBgj-WPiL2g/0.jpg" alt="Video walkthrough of setting up a Raspberry Pi" width="320" height="240" border="10" />
+</a>
 
 ## Installing the OS
 
