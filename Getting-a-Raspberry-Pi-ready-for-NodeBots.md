@@ -154,3 +154,48 @@ board.on('ready', () => {
 ```
 
 Now, run `sudo node index.js` and you should see the ACT LED flashing twice a second! Note that `sudo` is _always_ required when running Raspi IO code.
+
+## Debugging your code
+
+You can get pretty far with `console.log` statements, but eventually there comes a time when you need a full debugger. Fortunately you can debug your app using [Visual Studio Code](https://code.visualstudio.com/) running on your laptop or desktop.
+
+First, we need to configure VS Code. If it does not exist already, create a file called `.vscode/launch.json`. Inside of your launch.json file, add the following information:
+
+```JSON
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Debug RPi",
+      "address": "ip.add.re.ss",
+      "port": 9229,
+      "localRoot": "${workspaceRoot}",
+      "remoteRoot": "/home/pi/repo",
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceRoot}/dist/**/*.js"
+      ]
+    }
+  ]
+}
+```
+
+You can change the `name` property to whatever you would like. VS Code uses this property to give it a name in the debugging drop-down menu. This is useful if you have multiple debugging targets in your project.
+
+The `address` section should contain the IP address of your Raspberry Pi. The `port` section should contain the port that the Node.js debugger is listening on, which defaults to 9229.
+
+`localRoot` identifies where your local source code is, and `remoteRoot` identifies where your remote source code is. VS Code uses this information to correlate the files together so that you can set breakpoints in VS Code and have them get lined up with the code executing on your Raspberry Pi.
+
+Only add the `sourceMaps` and `outFiles` entries if you are compiling your code using, e.g. babel or TypeScript. If you are running the code you write directly, then leave these two entries out.
+
+Once you've configured VS Code properly, start your application on the Raspberry Pi by running the following command on the Raspberry Pi (not your laptop/desktop):
+
+```Bash
+node --inspect-brk=ip.add.re.ss:9229 index.js
+```
+
+Replace `index.js` with the path to your app's entry file as appropriate.
+
+Be sure to read VS Code's [debugging user guide](https://code.visualstudio.com/docs/editor/debugging) and [Node.js debugging guide](https://code.visualstudio.com/docs/nodejs/nodejs-debugging) for more details.
