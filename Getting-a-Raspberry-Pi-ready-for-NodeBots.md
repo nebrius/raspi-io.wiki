@@ -186,7 +186,7 @@ You can change the `name` property to whatever you would like. VS Code uses this
 
 The `address` section should contain the IP address of your Raspberry Pi. The `port` section should contain the port that the Node.js debugger is listening on, which defaults to 9229.
 
-`localRoot` identifies where your local source code is, and `remoteRoot` identifies where your remote source code is. VS Code uses this information to correlate the files together so that you can set breakpoints in VS Code and have them get lined up with the code executing on your Raspberry Pi.
+`localRoot` identifies where your local source code is on your laptop/desktop, and `remoteRoot` identifies where your remote source code is on the Raspberry Pi. VS Code uses this information to correlate the files together so that you can set breakpoints in VS Code and have them get lined up with the code executing on your Raspberry Pi.
 
 Only add the `sourceMaps` and `outFiles` entries if you are compiling your code using, e.g. babel or TypeScript. If you are running the code you write directly, then leave these two entries out.
 
