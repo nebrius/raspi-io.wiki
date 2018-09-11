@@ -49,6 +49,8 @@ If your laptop supports [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS), the
 
 #### Using Internet Sharing in macOS
 
+If you are unable to connect using the above method, perhaps due to your laptop not being able to resolve the mDNS name of the Raspberry Pi, here's a more manual method that is more reliable.
+
 Connect power to the Raspberry Pi to turn it on (don't connect Ethernet just yet). Watch the ACT LED (aka activity light). Once this stops flashing, that means the Raspberry Pi has finished booting up.
 
 Go into System Preferences->Sharing and configure your computer to share Internet from WiFi to your Ethernet adapter, and then click the check box next to Internet Sharing on the left to turn it on.
