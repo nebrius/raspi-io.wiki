@@ -45,7 +45,9 @@ Once everything is connected, connect power to the Raspberry Pi to turn it on.
 
 If you don't have easy access to an external monitor and keyboard, it is possible to set the Raspberry Pi by connecting using SSH the first time.
 
-#### OS X
+If your laptop supports [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS), then you can connect to the raspberry pi with `ssh pi@raspberrypi.local`. If you are on macOS, you already have built in support. If you are on Windows, you can add support for mDNS by installing Apple's [Bonjour Print Services for Windows](https://support.apple.com/bonjour). I _believe_ that Linux has support out of the box, but I've never tested it.
+
+#### Using Internet Sharing in macOS
 
 Connect power to the Raspberry Pi to turn it on (don't connect Ethernet just yet). Watch the ACT LED (aka activity light). Once this stops flashing, that means the Raspberry Pi has finished booting up.
 
@@ -79,17 +81,7 @@ ssh pi@<IP address from above>
 
 #### Linux and Windows
 
-The steps for Linux and Windows should be similar to the OS X instructions, but replacing the OS X specific steps with equivalent steps for your OS. If you figure out how to do it, let me know by filing an issue so I can add it to the wiki!
-
-## Installing other dependencies
-
-There are a few things that need to be installed before Raspi IO will work. If you are running the full version of Raspbian, these should all be installed. If you are running the lite version, however, you will need to install these first:
-
-```
-sudo apt-get install git pigpio
-```
-
-If you are unsure if these are installed or not, go ahead and run the above command. It doesn't hurt anything if they're already installed!
+The steps for Linux and Windows should be similar to the macOS instructions, but replacing the macOS specific steps with equivalent steps for your OS. If you figure out how to do it, let me know by filing an issue so I can add it to the wiki!
 
 ## Installing Node.js
 
