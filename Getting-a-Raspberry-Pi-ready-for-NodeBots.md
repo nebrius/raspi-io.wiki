@@ -87,7 +87,12 @@ The steps for Linux and Windows should be similar to the macOS instructions, but
 
 ## Installing Node.js
 
-Now that we are connected to the device, it's time to install Node.js! We are going to use the [NodeSource Ubuntu packages](https://github.com/nodesource/distributions#debinstall) to install Node.js. You will need to choose which release of Node.js to install. For details on Node.js releases and version numbering, check out the [Node.js LTS documentation](https://github.com/nodejs/LTS). Generally speaking, you can choose between a Long Term Support (LTS) release, or a non-LTS release. LTS versions are more stable and recommended for production use, and is recommended for NodeBots.
+Now that we are connected to the device, it's time to install Node.js!
+
+
+### Raspberry Pi 2/3
+
+We are going to use the [NodeSource Ubuntu packages](https://github.com/nodesource/distributions#debinstall) to install Node.js. You will need to choose which release of Node.js to install. For details on Node.js releases and version numbering, check out the [Node.js LTS documentation](https://github.com/nodejs/LTS). Generally speaking, you can choose between a Long Term Support (LTS) release, or a non-LTS release. LTS versions are more stable and recommended for production use, and is recommended for NodeBots.
 
 As of this writing, the current LTS version is version 10.x, so we will use that in this section. The first step is to tell Raspbian about NodeSource' packages for version 10.x of Node.js
 
@@ -103,9 +108,24 @@ Next, install Node.js with:
 sudo apt-get install -y nodejs
 ```
 
-Once Node.js is installed, run `node -v` and `npm -v` to verify that they were installed properly.
+### Raspberry Pi Zero/1
 
-It is technically possible to install Node.js using nvm as well, but this method is not recommended for NodeBots because Raspi IO requires installing as non-root, but running as root. This confuses nvm, which modifies the path and symlinks things in a user specific way. This means you have to do a fair amount of manual work to get everything linked correctly. As such, nvm is not supported by Raspi IO.
+The NodeSource PPA for Node.js no longer supports ARMv6 CPUs unfortunately, which the Raspberry Pi 1 and Zero models all ship with. In this case, you'll need to download binaries directly from the Node.js website and install them manually.
+
+Go to https://nodejs.org/en/download/ and copy the link to the latest LTS ARMv6 Node.js binary. Then, run the following commands on your Raspberry Pi, replacing `X.X.X` with the version in the link you copied:
+
+```BASH
+wget https://nodejs.org/dist/vX.X.X/node-vX.X.X-linux-armv6l.tar.xz
+tar -xf node-vX.X.X-linux-armv6l.tar.xz
+sudo mv node-vX.X.X-linux-armv6l /usr/local/node
+cd /usr/bin
+sudo ln -s /usr/local/node/bin/node node
+sudo ln -s /usr/local/node/bin/npm npm
+node -v  # Verifying that the Node.js install worked
+npm -v   # Verifying that the npm install worked
+```
+
+**WARNING**: Because we installed this manually, `sudo apt-get upgrade` _will not_ upgrade Node.js! To upgrade you're version of Node.js, you should run these steps periodically.
 
 ## Installing node-serialport only
 
