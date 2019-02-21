@@ -89,6 +89,7 @@ The steps for Linux and Windows should be similar to the macOS instructions, but
 
 Now that we are connected to the device, it's time to install Node.js!
 
+It is technically possible to install Node.js using nvm as well, but this method is not recommended for NodeBots because Raspi IO requires installing as non-root, but running as root. This confuses nvm, which modifies the path and symlinks things in a user specific way. This means you have to do a fair amount of manual work to get everything linked correctly. As such, nvm is not supported by Raspi IO.
 
 ### Raspberry Pi 2/3
 
