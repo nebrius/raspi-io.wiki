@@ -155,10 +155,10 @@ IMPORTANT: Once you are done installing Raspi IO for the first time, make sure y
 Whew, now that all that's done, it's time to run some code! Paste the following code into a file called `index.js` in the project folder.
 
 ```js
-const raspi = require('raspi-io');
+const { RaspiIO } = require('raspi-io');
 const five = require('johnny-five');
 const board = new five.Board({
-  io: new raspi()
+  io: new RaspiIO()
 });
 
 board.on('ready', () => {
