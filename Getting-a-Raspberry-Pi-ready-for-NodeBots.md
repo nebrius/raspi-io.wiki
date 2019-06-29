@@ -234,10 +234,9 @@ Restart=always
 StandardOutput=syslog
 StandardError=syslog
 SyslogIdentifier=my-node-service # Replace as appropriate
-User=srv-my-node-app # Replace as appropriate
-Group=srv-my-node-app # Replace as appropriate
 Environment=NODE_ENV=production
 User=root
+Group=root
 
 [Install]
 WantedBy=multi-user.target
