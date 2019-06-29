@@ -214,3 +214,45 @@ node --inspect-brk=ip.add.re.ss:9229 index.js
 Replace `index.js` with the path to your app's entry file as appropriate.
 
 Be sure to read VS Code's [debugging user guide](https://code.visualstudio.com/docs/editor/debugging) and [Node.js debugging guide](https://code.visualstudio.com/docs/nodejs/nodejs-debugging) for more details.
+
+## Configuring your app to start on startup
+
+There are a variety of ways to configure your app to start when the Raspberry Pi boots up. I prefer to use [systemd](https://en.wikipedia.org/wiki/Systemd) the built-in process manager for Debian/Ubuntu/Raspbian.
+
+Create a file at `/etc/systemd/system/my-node-service.service`, replacing `my-node-service` with any friendly name that describes your app. Inside this app, add the following:
+
+```
+[Unit]
+Requires=systemd-networkd.socket
+After=systemd-networkd.socket
+
+[Service]
+# Only add this first line if you need wifi for your app to function
+ExecStartPre=/lib/systemd/systemd-networkd-wait-online --interface=wlan0
+ExecStart=/usr/bin/node /path/to/project/main.js # Replace as appropriate
+Restart=always
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=my-node-service # Replace as appropriate
+User=srv-my-node-app # Replace as appropriate
+Group=srv-my-node-app # Replace as appropriate
+Environment=NODE_ENV=production
+User=root
+
+[Install]
+WantedBy=multi-user.target
+```
+
+If your app depends on a network being available, then run this command:
+
+```
+sudo systemctl enable systemd-networkd-wait-online.service
+```
+
+Then finally, enable your application with:
+
+```
+sudo systemctl enable raver-lights
+```
+
+Next time your reboot your application, it should be running! You can check the status of your service by running `systemctl status my-node-app.service`, check the console output of your service by running `journalctl -u my-node-app.service`, and restart your service by running `sudo systemctl restart my-node-app.service`.
