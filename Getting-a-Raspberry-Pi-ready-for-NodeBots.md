@@ -229,11 +229,13 @@ After=systemd-networkd.socket
 [Service]
 # Only add this first line if you need wifi for your app to function
 ExecStartPre=/lib/systemd/systemd-networkd-wait-online --interface=wlan0
-ExecStart=/usr/bin/node /path/to/project/main.js # Replace as appropriate
+# Replace path as appropriate
+ExecStart=/usr/bin/node /path/to/project/main.js
 Restart=always
 StandardOutput=syslog
 StandardError=syslog
-SyslogIdentifier=my-node-service # Replace as appropriate
+# Replace name as appropriate
+SyslogIdentifier=my-node-service
 Environment=NODE_ENV=production
 User=root
 Group=root
@@ -251,7 +253,7 @@ sudo systemctl enable systemd-networkd-wait-online.service
 Then finally, enable your application with:
 
 ```
-sudo systemctl enable raver-lights
+sudo systemctl enable my-node-service
 ```
 
 Next time your reboot your application, it should be running! You can check the status of your service by running `systemctl status my-node-app.service`, check the console output of your service by running `journalctl -u my-node-app.service`, and restart your service by running `sudo systemctl restart my-node-app.service`.
