@@ -77,7 +77,7 @@ Here is a table of the pin mappings on all of the support Raspberry Pi boards.
 <tr><td>P5-7</td><td></td><td>GND</td><td>|</td><td>GND</td><td></td><td>P5-8<tr></td>
 </table>
 
-### Model A+/B+/Raspberry Pi 2/Raspberry Pi 3/Raspberry Pi Zero
+### Model A+/B+/Raspberry Pi 2/Raspberry Pi 3/Raspberry Pi 4/Raspberry Pi Zero
 
 #### P1 Header
 
